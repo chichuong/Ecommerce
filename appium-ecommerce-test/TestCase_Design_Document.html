@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Thiết Kế Test Case</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+h1 { color: #2c3e50; text-align: center; }
+h2 { color: #34495e; background-color: #ecf0f1; padding: 10px; }
+.info { background-color: #d5e8d4; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+th { background-color: #3498db; color: white; padding: 12px; text-align: left; border: 1px solid #bdc3c7; }
+td { padding: 10px; border: 1px solid #bdc3c7; vertical-align: top; }
+tr:nth-child(even) { background-color: #f9f9f9; }
+tr:hover { background-color: #e8f4f8; }
+.high { color: #c0392b; font-weight: bold; }
+.medium { color: #d68910; font-weight: bold; }
+.low { color: #27ae60; font-weight: bold; }
+.section-login { border-left: 4px solid #3498db; }
+.section-cart { border-left: 4px solid #e74c3c; }
+</style>
+</head>
+<body>
+
+<h1>📋 THIẾT KẾ TEST CASE</h1>
+<h2 style="text-align: center;">ỨNG DỤNG THƯƠNG MẠI ĐIỆN TỬ (E-COMMERCE APP)</h2>
+
+<div class="info">
+<strong>👤 Người viết:</strong> Lý Chí Chương<br>
+<strong>📅 Ngày viết:</strong> 01/02/2026<br>
+<strong>📱 Đối tượng kiểm thử:</strong> Ứng dụng di động Android<br>
+<strong>📊 Tổng số Test Case:</strong> 12
+</div>
+
+<h2>🔐 MODULE 1: ĐĂNG NHẬP (LOGIN) - 9 Test Cases</h2>
+
+<table>
+<tr>
+<th style="width: 3%">STT</th>
+<th style="width: 10%">Mã TC</th>
+<th style="width: 15%">Tên Test Case</th>
+<th style="width: 15%">Mô tả</th>
+<th style="width: 12%">Điều kiện tiên quyết</th>
+<th style="width: 20%">Các bước thực hiện</th>
+<th style="width: 10%">Dữ liệu đầu vào</th>
+<th style="width: 10%">Kết quả mong đợi</th>
+<th style="width: 5%">Độ ưu tiên</th>
+</tr>
+
+<tr class="section-login">
+<td>1</td>
+<td><strong>TC_LOGIN_001</strong></td>
+<td>Đăng nhập với thông tin hợp lệ</td>
+<td>Kiểm tra người dùng có thể đăng nhập thành công khi nhập đúng email và mật khẩu</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Người dùng có tài khoản<br>
+- Đang ở màn hình đăng nhập
+</td>
+<td>
+1. Mở ứng dụng<br>
+2. Nhập email vào ô "Email"<br>
+3. Nhập mật khẩu vào ô "Mật khẩu"<br>
+4. Nhấn nút "Đăng nhập"<br>
+5. Chờ hệ thống xử lý
+</td>
+<td>
+Email: user1@tempmail.vn<br>
+Mật khẩu: 123456
+</td>
+<td>
+- Đăng nhập thành công<br>
+- Chuyển đến Trang chủ<br>
+- Hiển thị "Xin chào"
+</td>
+<td class="high">Cao</td>
+</tr>
+
+<tr class="section-login">
+<td>2</td>
+<td><strong>TC_LOGIN_002</strong></td>
+<td>Đăng nhập với email sai</td>
+<td>Kiểm tra hệ thống từ chối đăng nhập khi nhập email không tồn tại</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đang ở màn hình đăng nhập
+</td>
+<td>
+1. Mở ứng dụng<br>
+2. Nhập email không tồn tại<br>
+3. Nhập mật khẩu bất kỳ<br>
+4. Nhấn nút "Đăng nhập"<br>
+5. Quan sát phản hồi
+</td>
+<td>
+Email: invalid@test.com<br>
+Mật khẩu: 123456
+</td>
+<td>
+- Đăng nhập thất bại<br>
+- Vẫn ở trang đăng nhập<br>
+- Không hiển thị "Xin chào"
+</td>
+<td class="high">Cao</td>
+</tr>
+
+<tr class="section-login">
+<td>3</td>
+<td><strong>TC_LOGIN_003</strong></td>
+<td>Đăng nhập với mật khẩu sai</td>
+<td>Kiểm tra hệ thống từ chối đăng nhập khi nhập sai mật khẩu</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Có tài khoản hợp lệ<br>
+- Đang ở màn hình đăng nhập
+</td>
+<td>
+1. Mở ứng dụng<br>
+2. Nhập email đúng<br>
+3. Nhập mật khẩu sai<br>
+4. Nhấn nút "Đăng nhập"<br>
+5. Quan sát phản hồi
+</td>
+<td>
+Email: user1@tempmail.vn<br>
+Mật khẩu: wrongpassword
+</td>
+<td>
+- Đăng nhập thất bại<br>
+- Vẫn ở trang đăng nhập<br>
+- Không hiển thị "Xin chào"
+</td>
+<td class="high">Cao</td>
+</tr>
+
+<tr class="section-login">
+<td>4</td>
+<td><strong>TC_LOGIN_004</strong></td>
+<td>Đăng nhập với email trống</td>
+<td>Kiểm tra hệ thống xử lý khi người dùng không nhập email</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đang ở màn hình đăng nhập
+</td>
+<td>
+1. Mở ứng dụng<br>
+2. Để trống ô "Email"<br>
+3. Nhập mật khẩu<br>
+4. Nhấn nút "Đăng nhập"<br>
+5. Quan sát phản hồi
+</td>
+<td>
+Email: (để trống)<br>
+Mật khẩu: 123456
+</td>
+<td>
+- Đăng nhập thất bại<br>
+- Vẫn ở trang đăng nhập<br>
+- Có thể hiện thông báo yêu cầu nhập email
+</td>
+<td class="medium">Trung bình</td>
+</tr>
+
+<tr class="section-login">
+<td>5</td>
+<td><strong>TC_LOGIN_005</strong></td>
+<td>Đăng nhập với mật khẩu trống</td>
+<td>Kiểm tra hệ thống xử lý khi người dùng không nhập mật khẩu</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đang ở màn hình đăng nhập
+</td>
+<td>
+1. Mở ứng dụng<br>
+2. Nhập email<br>
+3. Để trống ô "Mật khẩu"<br>
+4. Nhấn nút "Đăng nhập"<br>
+5. Quan sát phản hồi
+</td>
+<td>
+Email: user1@tempmail.vn<br>
+Mật khẩu: (để trống)
+</td>
+<td>
+- Đăng nhập thất bại<br>
+- Vẫn ở trang đăng nhập<br>
+- Có thể hiện thông báo yêu cầu nhập mật khẩu
+</td>
+<td class="medium">Trung bình</td>
+</tr>
+
+<tr class="section-login">
+<td>6</td>
+<td><strong>TC_LOGIN_006</strong></td>
+<td>Đăng nhập với email sai định dạng</td>
+<td>Kiểm tra hệ thống xử lý khi nhập email không đúng định dạng (thiếu @ hoặc tên miền)</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đang ở màn hình đăng nhập
+</td>
+<td>
+1. Mở ứng dụng<br>
+2. Nhập chuỗi không phải email (không có @)<br>
+3. Nhập mật khẩu<br>
+4. Nhấn nút "Đăng nhập"<br>
+5. Quan sát phản hồi
+</td>
+<td>
+Email: invalid-email<br>
+Mật khẩu: 123456
+</td>
+<td>
+- Đăng nhập thất bại<br>
+- Vẫn ở trang đăng nhập<br>
+- Có thể hiện thông báo email không hợp lệ
+</td>
+<td class="medium">Trung bình</td>
+</tr>
+
+<tr class="section-login">
+<td>7</td>
+<td><strong>TC_LOGIN_007</strong></td>
+<td>Đăng nhập khi cả email và mật khẩu đều trống</td>
+<td>Kiểm tra hệ thống xử lý khi người dùng không nhập bất kỳ thông tin nào</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đang ở màn hình đăng nhập
+</td>
+<td>
+1. Mở ứng dụng<br>
+2. Không nhập gì vào ô "Email"<br>
+3. Không nhập gì vào ô "Mật khẩu"<br>
+4. Nhấn nút "Đăng nhập" ngay<br>
+5. Quan sát phản hồi
+</td>
+<td>
+Email: (để trống)<br>
+Mật khẩu: (để trống)
+</td>
+<td>
+- Đăng nhập thất bại<br>
+- Vẫn ở trang đăng nhập<br>
+- Có thể hiện thông báo yêu cầu nhập thông tin
+</td>
+<td class="medium">Trung bình</td>
+</tr>
+
+<tr class="section-login">
+<td>8</td>
+<td><strong>TC_LOGIN_008</strong></td>
+<td>Kiểm tra nút hiển thị/ẩn mật khẩu</td>
+<td>Kiểm tra chức năng bật/tắt hiển thị mật khẩu bằng biểu tượng con mắt</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đang ở màn hình đăng nhập
+</td>
+<td>
+1. Mở ứng dụng<br>
+2. Nhập mật khẩu vào ô "Mật khẩu"<br>
+3. Quan sát mật khẩu hiển thị dạng ẩn (●●●●●●)<br>
+4. Nhấn biểu tượng con mắt<br>
+5. Quan sát mật khẩu hiển thị dạng text<br>
+6. Nhấn lại biểu tượng con mắt<br>
+7. Quan sát mật khẩu trở lại dạng ẩn
+</td>
+<td>
+Mật khẩu: 123456
+</td>
+<td>
+- Ban đầu: mật khẩu hiển thị dạng ẩn (●●●●●●)<br>
+- Sau nhấn lần 1: hiển thị "123456"<br>
+- Sau nhấn lần 2: trở lại dạng ẩn<br>
+- Vẫn ở trang đăng nhập
+</td>
+<td class="low">Thấp</td>
+</tr>
+
+<tr class="section-login">
+<td>9</td>
+<td><strong>TC_LOGIN_009</strong></td>
+<td>Kiểm tra chuyển đến trang Đăng ký</td>
+<td>Kiểm tra người dùng có thể chuyển sang màn hình đăng ký mới</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đang ở màn hình đăng nhập
+</td>
+<td>
+1. Mở ứng dụng<br>
+2. Tìm liên kết "Đăng ký" hoặc "Chưa có tài khoản?"<br>
+3. Nhấn vào liên kết đó<br>
+4. Quan sát màn hình chuyển đổi
+</td>
+<td>
+Không có dữ liệu đầu vào
+</td>
+<td>
+- Chuyển sang màn hình Đăng ký<br>
+- Không hiển thị "Xin chào"<br>
+- Màn hình đăng ký hiển thị các trường tạo tài khoản
+</td>
+<td class="low">Thấp</td>
+</tr>
+</table>
+
+<h2>🛒 MODULE 2: GIỎ HÀNG (CART) - 3 Test Cases</h2>
+
+<table>
+<tr>
+<th style="width: 3%">STT</th>
+<th style="width: 10%">Mã TC</th>
+<th style="width: 15%">Tên Test Case</th>
+<th style="width: 15%">Mô tả</th>
+<th style="width: 12%">Điều kiện tiên quyết</th>
+<th style="width: 20%">Các bước thực hiện</th>
+<th style="width: 10%">Dữ liệu đầu vào</th>
+<th style="width: 10%">Kết quả mong đợi</th>
+<th style="width: 5%">Độ ưu tiên</th>
+</tr>
+
+<tr class="section-cart">
+<td>10</td>
+<td><strong>TC_CART_001</strong></td>
+<td>Thêm sản phẩm vào giỏ hàng</td>
+<td>Kiểm tra người dùng có thể thêm sản phẩm vào giỏ hàng thành công</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đã đăng nhập thành công<br>
+- Đang ở Trang chủ
+</td>
+<td>
+1. Từ Trang chủ, cuộn xuống xem sản phẩm<br>
+2. Nhấn vào một sản phẩm<br>
+3. Chờ trang chi tiết hiển thị<br>
+4. Nhấn nút "Thêm vào giỏ"<br>
+5. Nhấn biểu tượng giỏ hàng góc trên phải<br>
+6. Quan sát giỏ hàng
+</td>
+<td>
+Sản phẩm: Mũ lưỡi trai Travel 500 Trucker<br>
+Giá: 199.000 đ
+</td>
+<td>
+- Trang chi tiết sản phẩm hiển thị đúng<br>
+- Giỏ hàng hiển thị sản phẩm vừa thêm<br>
+- Số lượng sản phẩm ≥ 1<br>
+- Tổng tiền hiển thị đúng với ký hiệu "đ"
+</td>
+<td class="high">Cao</td>
+</tr>
+
+<tr class="section-cart">
+<td>11</td>
+<td><strong>TC_CART_002</strong></td>
+<td>Cập nhật số lượng sản phẩm trong giỏ hàng</td>
+<td>Kiểm tra người dùng có thể thay đổi số lượng sản phẩm trong giỏ hàng</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đã đăng nhập thành công<br>
+- Giỏ hàng có ít nhất 1 sản phẩm
+</td>
+<td>
+1. Vào giỏ hàng, ghi nhớ số lượng và tổng tiền ban đầu<br>
+2. Quay về Trang chủ<br>
+3. Chọn cùng sản phẩm đã có trong giỏ<br>
+4. Nhấn "Thêm vào giỏ" một lần nữa<br>
+5. Vào lại giỏ hàng<br>
+6. So sánh số lượng và tổng tiền
+</td>
+<td>
+Sản phẩm trong giỏ: Mũ lưỡi trai Travel 500 Trucker<br>
+Hành động: Thêm cùng sản phẩm 1 lần
+</td>
+<td>
+- Số lượng sản phẩm tăng lên 1<br>
+- Tổng tiền thay đổi tương ứng<br>
+- Giỏ hàng cập nhật đúng
+</td>
+<td class="high">Cao</td>
+</tr>
+
+<tr class="section-cart">
+<td>12</td>
+<td><strong>TC_CART_003</strong></td>
+<td>Xóa sản phẩm khỏi giỏ hàng</td>
+<td>Kiểm tra người dùng có thể xóa sản phẩm ra khỏi giỏ hàng bằng thao tác vuốt</td>
+<td>
+- Ứng dụng đã cài đặt<br>
+- Đã đăng nhập thành công<br>
+- Giỏ hàng có ít nhất 1 sản phẩm
+</td>
+<td>
+1. Vào giỏ hàng<br>
+2. Ghi nhớ số lượng sản phẩm hiện có<br>
+3. Vuốt sang trái trên dòng sản phẩm muốn xóa<br>
+4. Chờ hệ thống xử lý<br>
+5. Quan sát giỏ hàng sau khi xóa
+</td>
+<td>
+Sản phẩm cần xóa: sản phẩm đầu tiên trong giỏ
+</td>
+<td>
+- Sản phẩm bị xóa khỏi giỏ<br>
+- Hiển thị thông báo "Đã xóa [tên sản phẩm]"<br>
+- Số lượng giảm đi 1<br>
+- Nếu xóa sản phẩm cuối: hiện "Giỏ hàng trống"<br>
+- Tổng tiền cập nhật lại
+</td>
+<td class="high">Cao</td>
+</tr>
+</table>
+
+<h2>📊 TỔNG KẾT</h2>
+<table style="width: 50%;">
+<tr>
+<th>Module</th>
+<th>Số Test Case</th>
+<th>Cao</th>
+<th>Trung bình</th>
+<th>Thấp</th>
+</tr>
+<tr>
+<td>Đăng nhập (Login)</td>
+<td>9</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Giỏ hàng (Cart)</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr style="background-color: #d5e8d4; font-weight: bold;">
+<td>TỔNG CỘNG</td>
+<td>12</td>
+<td>6</td>
+<td>4</td>
+<td>2</td>
+</tr>
+</table>
+
+<p style="margin-top: 30px; text-align: center; color: #7f8c8d;">
+<em>Tài liệu thiết kế test case - Ứng dụng Thương mại Điện tử</em><br>
+<em>© 2026 - Lý Chí Chương</em>
+</p>
+
+</body>
+</html>

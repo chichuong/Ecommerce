@@ -1,0 +1,97 @@
+{
+  "products": [
+    {
+      "id": "TC_PRODUCT_001",
+      "title": "Premium Wireless Headphones",
+      "description": "High quality wireless headphones with noise cancellation",
+      "price": "1500000",
+      "stock": "100",
+      "discount": "10",
+      "category": "Electronics",
+      "expectedResult": "success"
+    },
+    {
+      "id": "TC_PRODUCT_002",
+      "title": "",
+      "description": "Product without title",
+      "price": "500000",
+      "stock": "50",
+      "discount": "5",
+      "category": "Electronics",
+      "expectedResult": "validation_error"
+    },
+    {
+      "id": "TC_PRODUCT_003",
+      "title": "Negative Price Product",
+      "description": "Product with negative price",
+      "price": "-100000",
+      "stock": "50",
+      "discount": "5",
+      "category": "Electronics",
+      "expectedResult": "validation_error"
+    },
+    {
+      "id": "TC_PRODUCT_004",
+      "title": "Invalid Discount Product",
+      "description": "Product with discount > 100%",
+      "price": "500000",
+      "stock": "50",
+      "discount": "150",
+      "category": "Electronics",
+      "expectedResult": "validation_error"
+    },
+    {
+      "id": "TC_PRODUCT_005",
+      "title": "Smart Watch Pro",
+      "description": "Feature-rich smartwatch with health monitoring",
+      "price": "2500000",
+      "stock": "75",
+      "discount": "15",
+      "category": "Electronics",
+      "expectedResult": "success"
+    },
+    {
+      "id": "TC_PRODUCT_006",
+      "title": "Bluetooth Speaker",
+      "description": "Portable bluetooth speaker with 20hr battery",
+      "price": "800000",
+      "stock": "200",
+      "discount": "0",
+      "category": "Electronics",
+      "expectedResult": "success"
+    }
+  ],
+  "categories": [
+    "Electronics",
+    "Fashion",
+    "Home & Living",
+    "Sports",
+    "Books",
+    "Beauty",
+    "Food",
+    "Others"
+  ],
+  "updateTestData": [
+    {
+      "id": "TC_UPDATE_001",
+      "field": "title",
+      "oldValue": "Original Title",
+      "newValue": "Updated Title",
+      "expectedResult": "success"
+    },
+    {
+      "id": "TC_UPDATE_002",
+      "field": "price",
+      "oldValue": "1000000",
+      "newValue": "1200000",
+      "expectedResult": "success"
+    },
+    {
+      "id": "TC_UPDATE_003",
+      "field": "stock",
+      "oldValue": "50",
+      "newValue": "100",
+      "expectedResult": "success"
+    }
+  ]
+}

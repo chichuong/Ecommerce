@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Android Only Test Suite" verbose="2" parallel="false">
+
+    <!-- Android Tests Only -->
+    <test name="Android - All Tests">
+        <parameter name="platform" value="android"/>
+        <classes>
+            <class name="com.ecommerce.tests.LoginTest"/>
+            <class name="com.ecommerce.tests.ProductCRUDTest"/>
+            <class name="com.ecommerce.tests.CartTest"/>
+        </classes>
+    </test>
+
+</suite>

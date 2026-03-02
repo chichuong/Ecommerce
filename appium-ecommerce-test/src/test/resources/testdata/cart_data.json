@@ -1,0 +1,85 @@
+{
+  "cartItems": [
+    {
+      "productId": "product_001",
+      "productName": "Premium Wireless Headphones",
+      "price": "1500000",
+      "quantity": 1
+    },
+    {
+      "productId": "product_002",
+      "productName": "Smart Watch Pro",
+      "price": "2500000",
+      "quantity": 2
+    }
+  ],
+  "discountCodes": {
+    "valid": [
+      {
+        "code": "DISCOUNT10",
+        "percentage": 10,
+        "description": "10% discount"
+      },
+      {
+        "code": "SALE20",
+        "percentage": 20,
+        "description": "20% off sale"
+      },
+      {
+        "code": "NEWUSER",
+        "percentage": 15,
+        "description": "New user discount"
+      }
+    ],
+    "invalid": [
+      {
+        "code": "EXPIRED123",
+        "reason": "Expired code"
+      },
+      {
+        "code": "INVALIDCODE",
+        "reason": "Code does not exist"
+      },
+      {
+        "code": "",
+        "reason": "Empty code"
+      }
+    ]
+  },
+  "testScenarios": [
+    {
+      "id": "TC_CART_001",
+      "action": "add",
+      "productId": "product_001",
+      "expectedResult": "success",
+      "description": "Thêm sản phẩm vào giỏ"
+    },
+    {
+      "id": "TC_CART_002",
+      "action": "increase_qty",
+      "productId": "product_001",
+      "expectedResult": "success",
+      "description": "Tăng số lượng sản phẩm"
+    },
+    {
+      "id": "TC_CART_003",
+      "action": "decrease_qty",
+      "productId": "product_001",
+      "expectedResult": "success",
+      "description": "Giảm số lượng sản phẩm"
+    },
+    {
+      "id": "TC_CART_004",
+      "action": "remove",
+      "productId": "product_001",
+      "expectedResult": "success",
+      "description": "Xóa sản phẩm khỏi giỏ"
+    },
+    {
+      "id": "TC_CART_005",
+      "action": "clear_all",
+      "expectedResult": "success",
+      "description": "Xóa toàn bộ giỏ hàng"
+    }
+  ]
+}

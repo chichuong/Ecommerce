@@ -1,0 +1,146 @@
+THIẾT KẾ TEST CASE - ỨNG DỤNG THƯƠNG MẠI ĐIỆN TỬ
+Người viết: Lý Chí Chương
+Ngày viết: 01/02/2026
+
+STT,Mã Test Case,Tên Test Case,Mô tả,Điều kiện tiên quyết,Các bước thực hiện,Dữ liệu đầu vào,Kết quả mong đợi,Độ ưu tiên,Ghi chú
+
+=== MODULE ĐĂNG NHẬP (LOGIN) ===
+
+1,TC_LOGIN_001,Đăng nhập với thông tin hợp lệ,Kiểm tra người dùng có thể đăng nhập thành công khi nhập đúng email và mật khẩu,"- Ứng dụng đã được cài đặt
+- Người dùng đã có tài khoản hợp lệ
+- Đang ở màn hình đăng nhập","1. Mở ứng dụng thương mại điện tử
+2. Tại màn hình đăng nhập, nhập địa chỉ email vào ô ""Email""
+3. Nhập mật khẩu vào ô ""Mật khẩu""
+4. Nhấn nút ""Đăng nhập""
+5. Chờ hệ thống xử lý","Email: user1@tempmail.vn
+Mật khẩu: 123456","- Đăng nhập thành công
+- Chuyển đến màn hình Trang chủ
+- Hiển thị lời chào ""Xin chào"" kèm tên người dùng",Cao,Test case quan trọng - đăng nhập cơ bản
+
+2,TC_LOGIN_002,Đăng nhập với email sai,Kiểm tra hệ thống từ chối đăng nhập khi nhập email không tồn tại trong hệ thống,"- Ứng dụng đã được cài đặt
+- Đang ở màn hình đăng nhập","1. Mở ứng dụng thương mại điện tử
+2. Nhập một địa chỉ email không tồn tại vào ô ""Email""
+3. Nhập mật khẩu bất kỳ vào ô ""Mật khẩu""
+4. Nhấn nút ""Đăng nhập""
+5. Quan sát phản hồi của hệ thống","Email: invalid@test.com
+Mật khẩu: 123456","- Đăng nhập thất bại
+- Vẫn ở trang đăng nhập
+- Không hiển thị ""Xin chào""
+- Có thể hiện thông báo lỗi",Cao,Kiểm tra bảo mật - email không hợp lệ
+
+3,TC_LOGIN_003,Đăng nhập với mật khẩu sai,Kiểm tra hệ thống từ chối đăng nhập khi nhập sai mật khẩu,"- Ứng dụng đã được cài đặt
+- Người dùng có tài khoản hợp lệ
+- Đang ở màn hình đăng nhập","1. Mở ứng dụng thương mại điện tử
+2. Nhập địa chỉ email đúng vào ô ""Email""
+3. Nhập mật khẩu sai vào ô ""Mật khẩu""
+4. Nhấn nút ""Đăng nhập""
+5. Quan sát phản hồi của hệ thống","Email: user1@tempmail.vn
+Mật khẩu: wrongpassword","- Đăng nhập thất bại
+- Vẫn ở trang đăng nhập
+- Không hiển thị ""Xin chào""
+- Có thể hiện thông báo lỗi",Cao,Kiểm tra bảo mật - mật khẩu không đúng
+
+4,TC_LOGIN_004,Đăng nhập với email trống,Kiểm tra hệ thống xử lý khi người dùng không nhập email,"- Ứng dụng đã được cài đặt
+- Đang ở màn hình đăng nhập","1. Mở ứng dụng thương mại điện tử
+2. Để trống ô ""Email"" (không nhập gì)
+3. Nhập mật khẩu vào ô ""Mật khẩu""
+4. Nhấn nút ""Đăng nhập""
+5. Quan sát phản hồi của hệ thống","Email: (để trống)
+Mật khẩu: 123456","- Đăng nhập thất bại
+- Vẫn ở trang đăng nhập
+- Không hiển thị ""Xin chào""
+- Có thể hiện thông báo yêu cầu nhập email",Trung bình,Kiểm tra validation - trường bắt buộc
+
+5,TC_LOGIN_005,Đăng nhập với mật khẩu trống,Kiểm tra hệ thống xử lý khi người dùng không nhập mật khẩu,"- Ứng dụng đã được cài đặt
+- Đang ở màn hình đăng nhập","1. Mở ứng dụng thương mại điện tử
+2. Nhập địa chỉ email vào ô ""Email""
+3. Để trống ô ""Mật khẩu"" (không nhập gì)
+4. Nhấn nút ""Đăng nhập""
+5. Quan sát phản hồi của hệ thống","Email: user1@tempmail.vn
+Mật khẩu: (để trống)","- Đăng nhập thất bại
+- Vẫn ở trang đăng nhập
+- Không hiển thị ""Xin chào""
+- Có thể hiện thông báo yêu cầu nhập mật khẩu",Trung bình,Kiểm tra validation - trường bắt buộc
+
+6,TC_LOGIN_006,Đăng nhập với email sai định dạng,Kiểm tra hệ thống xử lý khi người dùng nhập email không đúng định dạng,"- Ứng dụng đã được cài đặt
+- Đang ở màn hình đăng nhập","1. Mở ứng dụng thương mại điện tử
+2. Nhập chuỗi ký tự không phải định dạng email vào ô ""Email"" (không có @ và tên miền)
+3. Nhập mật khẩu vào ô ""Mật khẩu""
+4. Nhấn nút ""Đăng nhập""
+5. Quan sát phản hồi của hệ thống","Email: invalid-email
+Mật khẩu: 123456","- Đăng nhập thất bại
+- Vẫn ở trang đăng nhập
+- Không hiển thị ""Xin chào""
+- Có thể hiện thông báo email không hợp lệ",Trung bình,Kiểm tra validation - định dạng email
+
+7,TC_LOGIN_007,Đăng nhập khi cả email và mật khẩu đều trống,Kiểm tra hệ thống xử lý khi người dùng không nhập bất kỳ thông tin nào,"- Ứng dụng đã được cài đặt
+- Đang ở màn hình đăng nhập","1. Mở ứng dụng thương mại điện tử
+2. Không nhập gì vào ô ""Email""
+3. Không nhập gì vào ô ""Mật khẩu""
+4. Nhấn nút ""Đăng nhập"" ngay
+5. Quan sát phản hồi của hệ thống","Email: (để trống)
+Mật khẩu: (để trống)","- Đăng nhập thất bại
+- Vẫn ở trang đăng nhập
+- Không hiển thị ""Xin chào""
+- Có thể hiện thông báo yêu cầu nhập thông tin",Trung bình,Kiểm tra validation - tất cả trường trống
+
+8,TC_LOGIN_008,Kiểm tra nút hiển thị/ẩn mật khẩu,Kiểm tra chức năng bật/tắt hiển thị mật khẩu khi người dùng nhập,"- Ứng dụng đã được cài đặt
+- Đang ở màn hình đăng nhập","1. Mở ứng dụng thương mại điện tử
+2. Nhập mật khẩu vào ô ""Mật khẩu""
+3. Quan sát mật khẩu hiển thị dưới dạng ký tự ẩn (dấu chấm)
+4. Nhấn vào biểu tượng con mắt bên cạnh ô mật khẩu
+5. Quan sát mật khẩu hiển thị dạng chữ thường
+6. Nhấn lại biểu tượng con mắt
+7. Quan sát mật khẩu trở lại dạng ẩn",Mật khẩu: 123456,"- Ban đầu mật khẩu hiển thị dạng ẩn (ký tự chấm)
+- Sau khi nhấn biểu tượng mắt lần 1: hiển thị mật khẩu dạng text thường
+- Sau khi nhấn biểu tượng mắt lần 2: mật khẩu ẩn trở lại
+- Vẫn ở trang đăng nhập",Thấp,Kiểm tra giao diện người dùng
+
+9,TC_LOGIN_009,Kiểm tra chuyển đến trang Đăng ký,Kiểm tra người dùng có thể chuyển sang màn hình đăng ký từ trang đăng nhập,"- Ứng dụng đã được cài đặt
+- Đang ở màn hình đăng nhập","1. Mở ứng dụng thương mại điện tử
+2. Tại màn hình đăng nhập, tìm liên kết ""Đăng ký"" hoặc ""Chưa có tài khoản? Đăng ký""
+3. Nhấn vào liên kết đó
+4. Quan sát màn hình chuyển đổi",Không có dữ liệu đầu vào,"- Chuyển thành công sang màn hình Đăng ký
+- Không hiển thị ""Xin chào"" (chưa đăng nhập)
+- Màn hình đăng ký hiển thị các trường cần thiết để tạo tài khoản mới",Thấp,Kiểm tra điều hướng
+
+=== MODULE GIỎ HÀNG (CART) ===
+
+10,TC_CART_001,Thêm sản phẩm vào giỏ hàng,Kiểm tra người dùng có thể thêm sản phẩm vào giỏ hàng thành công,"- Ứng dụng đã được cài đặt
+- Người dùng đã đăng nhập thành công
+- Đang ở màn hình Trang chủ","1. Từ Trang chủ, cuộn xuống để xem danh sách sản phẩm
+2. Nhấn vào một sản phẩm bất kỳ (ví dụ: Mũ lưỡi trai Travel 500 Trucker)
+3. Chờ trang chi tiết sản phẩm hiển thị
+4. Nhấn nút ""Thêm vào giỏ""
+5. Nhấn vào biểu tượng giỏ hàng ở góc trên bên phải
+6. Quan sát giỏ hàng","Sản phẩm: Mũ lưỡi trai Travel 500 Trucker
+Giá: 199.000 đ","- Trang chi tiết sản phẩm hiển thị đúng
+- Sau khi nhấn ""Thêm vào giỏ"", có thông báo thêm thành công
+- Giỏ hàng hiển thị sản phẩm vừa thêm
+- Số lượng sản phẩm trong giỏ tăng lên
+- Tổng tiền được tính đúng và hiển thị ký hiệu ""đ""",Cao,Test case CRUD - Thêm sản phẩm
+
+11,TC_CART_002,Cập nhật số lượng sản phẩm trong giỏ hàng,Kiểm tra người dùng có thể thay đổi số lượng sản phẩm trong giỏ hàng,"- Ứng dụng đã được cài đặt
+- Người dùng đã đăng nhập thành công
+- Giỏ hàng đã có ít nhất 1 sản phẩm","1. Vào giỏ hàng để kiểm tra số lượng hiện tại và tổng tiền
+2. Ghi nhớ số lượng và tổng tiền ban đầu
+3. Quay về Trang chủ
+4. Chọn cùng sản phẩm đã có trong giỏ
+5. Nhấn nút ""Thêm vào giỏ"" một lần nữa
+6. Vào lại giỏ hàng
+7. So sánh số lượng và tổng tiền với ban đầu","Sản phẩm đã có trong giỏ: Mũ lưỡi trai Travel 500 Trucker
+Hành động: Thêm cùng sản phẩm 1 lần nữa","- Số lượng sản phẩm trong giỏ tăng lên 1 đơn vị (hoặc có thêm dòng sản phẩm mới)
+- Tổng tiền thay đổi tương ứng
+- Giỏ hàng cập nhật đúng thông tin",Cao,Test case CRUD - Sửa số lượng
+
+12,TC_CART_003,Xóa sản phẩm khỏi giỏ hàng,Kiểm tra người dùng có thể xóa sản phẩm ra khỏi giỏ hàng,"- Ứng dụng đã được cài đặt
+- Người dùng đã đăng nhập thành công
+- Giỏ hàng đã có ít nhất 1 sản phẩm","1. Vào giỏ hàng
+2. Ghi nhớ số lượng sản phẩm hiện có trong giỏ
+3. Vuốt sang trái trên dòng sản phẩm muốn xóa
+4. Chờ hệ thống xử lý
+5. Quan sát giỏ hàng sau khi xóa",Sản phẩm cần xóa: sản phẩm đầu tiên trong giỏ,"- Sản phẩm bị xóa khỏi giỏ hàng
+- Hiển thị thông báo ""Đã xóa [tên sản phẩm]""
+- Số lượng sản phẩm trong giỏ giảm đi 1
+- Nếu xóa sản phẩm cuối cùng: hiển thị thông báo ""Giỏ hàng trống""
+- Tổng tiền được cập nhật lại",Cao,Test case CRUD - Xóa sản phẩm

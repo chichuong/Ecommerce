@@ -1,0 +1,68 @@
+{
+  "validUser": {
+    "email": "user@test.com",
+    "password": "password123",
+    "role": "USER"
+  },
+  "validSeller": {
+    "email": "seller@test.com",
+    "password": "password123",
+    "role": "SELLER"
+  },
+  "validAdmin": {
+    "email": "admin@test.com",
+    "password": "admin123",
+    "role": "ADMIN"
+  },
+  "testCases": [
+    {
+      "id": "TC_LOGIN_001",
+      "email": "user@test.com",
+      "password": "password123",
+      "expectedResult": "success",
+      "description": "Login với thông tin hợp lệ"
+    },
+    {
+      "id": "TC_LOGIN_002",
+      "email": "invalid@test.com",
+      "password": "password123",
+      "expectedResult": "failure",
+      "description": "Login với email sai"
+    },
+    {
+      "id": "TC_LOGIN_003",
+      "email": "user@test.com",
+      "password": "wrongpassword",
+      "expectedResult": "failure",
+      "description": "Login với password sai"
+    },
+    {
+      "id": "TC_LOGIN_004",
+      "email": "",
+      "password": "password123",
+      "expectedResult": "validation_error",
+      "description": "Login với email rỗng"
+    },
+    {
+      "id": "TC_LOGIN_005",
+      "email": "user@test.com",
+      "password": "",
+      "expectedResult": "validation_error",
+      "description": "Login với password rỗng"
+    },
+    {
+      "id": "TC_LOGIN_006",
+      "email": "invalid-email",
+      "password": "password123",
+      "expectedResult": "validation_error",
+      "description": "Login với email format sai"
+    },
+    {
+      "id": "TC_LOGIN_007",
+      "email": "user@test.com",
+      "password": "123",
+      "expectedResult": "validation_error",
+      "description": "Login với password quá ngắn"
+    }
+  ]
+}

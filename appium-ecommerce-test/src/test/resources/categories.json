@@ -1,0 +1,35 @@
+[
+  {
+    "name": "🐛 Product Defects",
+    "description": "Lỗi từ ứng dụng, cần fix từ team Dev",
+    "descriptionHtml": "<b>Lỗi từ ứng dụng</b>, cần report cho team Development",
+    "messageRegex": ".*AssertionError.*",
+    "matchedStatuses": ["failed"]
+  },
+  {
+    "name": "🔧 Test Script Issues",
+    "description": "Lỗi automation script, cần fix từ team QA",
+    "descriptionHtml": "<b>Lỗi automation script</b>, cần team QA review và fix",
+    "messageRegex": ".*NoSuchElement.*|.*StaleElement.*|.*ElementNotInteractable.*",
+    "matchedStatuses": ["failed", "broken"]
+  },
+  {
+    "name": "⏱️ Timeout Issues",
+    "description": "Lỗi timeout, có thể do network hoặc performance",
+    "descriptionHtml": "<b>Timeout</b> - kiểm tra lại network và app performance",
+    "messageRegex": ".*Timeout.*|.*TimeoutException.*",
+    "matchedStatuses": ["broken"]
+  },
+  {
+    "name": "🌐 Environment Issues",
+    "description": "Lỗi môi trường test",
+    "descriptionHtml": "<b>Lỗi môi trường</b> - Appium server, device connection",
+    "messageRegex": ".*Driver.*null.*|.*Connection.*refused.*|.*Session.*not.*created.*",
+    "matchedStatuses": ["broken"]
+  },
+  {
+    "name": "⏭️ Skipped Tests",
+    "description": "Tests bị skip do dependency fail",
+    "matchedStatuses": ["skipped"]
+  }
+]

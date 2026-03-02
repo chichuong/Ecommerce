@@ -1,0 +1,46 @@
+# Appium Ecommerce Test Project
+
+# Build output
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Test output
+test-output/
+test-results/
+allure-results/
+extent-reports/
+
+# Screenshots
+screenshots/
+
+# Apps - do not commit APK/IPA
+apps/*.apk
+apps/*.ipa
+apps/*.app
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Maven
+dependency-reduced-pom.xml
+
+# Compiled files
+*.jar
+*.war
+*.ear
+
+# Temporary files
+tmp/
+temp/

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Cart CRUD Test Suite" parallel="false" verbose="2">
+    
+    <parameter name="platform" value="android"/>
+    
+    <!-- Cart Tests - Includes login precondition -->
+    <test name="Cart CRUD Tests">
+        <classes>
+            <class name="com.ecommerce.tests.CartTest">
+                <methods>
+                    <!-- Test order by priority -->
+                    <include name="TC_CART_001_AddSingleProductToCart"/>
+                    <include name="TC_CART_002_ViewCartItems"/>
+                    <include name="TC_CART_003_RemoveItemBySwipe"/>
+                    <include name="TC_CART_004_VerifyEmptyCartState"/>
+                    <include name="TC_CART_005_AddMultipleProducts"/>
+                    <include name="TC_CART_006_VerifyCheckoutButtonEnabled"/>
+                    <include name="TC_CART_007_NavigateFromEmptyCart"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+</suite>

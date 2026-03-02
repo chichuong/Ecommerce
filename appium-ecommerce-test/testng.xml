@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Ecommerce Mobile App Test Suite" verbose="2" parallel="false">
+
+    <!-- Test Listeners -->
+    <listeners>
+        <listener class-name="com.ecommerce.listeners.TestListener"/>
+        <listener class-name="com.ecommerce.listeners.ExtentReportListener"/>
+        <listener class-name="com.ecommerce.listeners.AllureListener"/>
+    </listeners>
+
+    <!-- ==================== Android Tests ==================== -->
+    <test name="Android - Login Tests">
+        <parameter name="platform" value="android"/>
+        <classes>
+            <class name="com.ecommerce.tests.LoginTest">
+                <methods>
+                    <include name="testLoginWithValidCredentials"/>
+                    <include name="testLoginWithWrongEmail"/>
+                    <include name="testLoginWithWrongPassword"/>
+                    <include name="testLoginWithEmptyEmail"/>
+                    <include name="testLoginWithEmptyPassword"/>
+                    <include name="testLoginWithInvalidEmailFormat"/>
+                    <include name="testLoginWithEmptyCredentials"/>
+                    <include name="testTogglePasswordVisibility"/>
+                    <include name="testNavigateToRegister"/>
+                    <include name="testLoginWithShortPassword"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Android - Product CRUD Tests">
+        <parameter name="platform" value="android"/>
+        <classes>
+            <class name="com.ecommerce.tests.ProductCRUDTest">
+                <methods>
+                    <!-- CREATE Tests -->
+                    <include name="testCreateProductSuccess"/>
+                    <include name="testCreateProductWithoutTitle"/>
+                    <include name="testCreateProductWithNegativePrice"/>
+                    <include name="testCreateProductWithInvalidDiscount"/>
+                    <include name="testCreateProductWithZeroPrice"/>
+                    <!-- READ Tests -->
+                    <include name="testReadProductList"/>
+                    <include name="testSearchProduct"/>
+                    <!-- UPDATE Tests -->
+                    <include name="testUpdateProductTitle"/>
+                    <include name="testUpdateProductPrice"/>
+                    <include name="testUpdateProductStock"/>
+                    <!-- DELETE Tests -->
+                    <include name="testDeleteProductSuccess"/>
+                    <include name="testCancelDeleteProduct"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Android - Cart Tests">
+        <parameter name="platform" value="android"/>
+        <classes>
+            <class name="com.ecommerce.tests.CartTest">
+                <methods>
+                    <include name="testAddProductToCart"/>
+                    <include name="testIncreaseProductQuantity"/>
+                    <include name="testDecreaseProductQuantity"/>
+                    <include name="testRemoveItemFromCart"/>
+                    <include name="testClearCart"/>
+                    <include name="testCartTotalCalculation"/>
+                    <include name="testApplyValidDiscountCode"/>
+                    <include name="testApplyInvalidDiscountCode"/>
+                    <include name="testCheckoutWithEmptyCart"/>
+                    <include name="testCheckoutWithItems"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- ==================== iOS Tests ==================== -->
+    <test name="iOS - Login Tests">
+        <parameter name="platform" value="ios"/>
+        <classes>
+            <class name="com.ecommerce.tests.LoginTest">
+                <methods>
+                    <include name="testLoginWithValidCredentials"/>
+                    <include name="testLoginWithWrongEmail"/>
+                    <include name="testLoginWithWrongPassword"/>
+                    <include name="testLoginWithEmptyEmail"/>
+                    <include name="testLoginWithEmptyPassword"/>
+                    <include name="testLoginWithInvalidEmailFormat"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="iOS - Product CRUD Tests">
+        <parameter name="platform" value="ios"/>
+        <classes>
+            <class name="com.ecommerce.tests.ProductCRUDTest">
+                <methods>
+                    <include name="testCreateProductSuccess"/>
+                    <include name="testCreateProductWithoutTitle"/>
+                    <include name="testCreateProductWithNegativePrice"/>
+                    <include name="testReadProductList"/>
+                    <include name="testUpdateProductTitle"/>
+                    <include name="testDeleteProductSuccess"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="iOS - Cart Tests">
+        <parameter name="platform" value="ios"/>
+        <classes>
+            <class name="com.ecommerce.tests.CartTest">
+                <methods>
+                    <include name="testAddProductToCart"/>
+                    <include name="testIncreaseProductQuantity"/>
+                    <include name="testDecreaseProductQuantity"/>
+                    <include name="testRemoveItemFromCart"/>
+                    <include name="testClearCart"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
